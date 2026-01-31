@@ -62,8 +62,13 @@
             maxPredictions = model.getTotalClasses();
 
             webcam = new tmImage.Webcam(224, 224, true);
-            await webcam.setup();
+            // await webcam.setup();
+            await webcam.setup({ facingMode: "user" });
+
+            // await webcam.play();
             await webcam.play();
+            document.body.appendChild(webcam.canvas);
+
             window.requestAnimationFrame(loop);
 
             document.getElementById("webcam-container").appendChild(webcam.canvas);
